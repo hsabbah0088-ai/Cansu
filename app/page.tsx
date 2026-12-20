@@ -79,7 +79,6 @@ export default function Home() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, loading])
 
-  // İstatistikler
   const loadStats = useCallback(async () => {
     try {
       const res = await fetch('/api/stats')
@@ -90,7 +89,6 @@ export default function Home() {
     } catch {}
   }, [])
 
-  // Son işlemler
   const loadRecent = useCallback(async () => {
     try {
       const res = await fetch('/api/recent')
@@ -111,7 +109,6 @@ export default function Home() {
     return () => clearInterval(t)
   }, [loadStats, loadRecent])
 
-  // Canlı toast bildirimleri
   useEffect(() => {
     const isimler = ['Mehmet K.', 'Ayşe D.', 'Hasan T.', 'Fatma Y.', 'Ali V.', 'Zeynep A.']
     const sehirler = ['İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya']
@@ -124,7 +121,6 @@ export default function Home() {
     return () => clearInterval(t)
   }, [])
 
-  // chatId'yi localStorage'dan al ve geçmişi yükle
   useEffect(() => {
     if (loadedRef.current) return
     loadedRef.current = true
@@ -181,7 +177,6 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0A0E1A] text-gray-100">
-      {/* ÜST BAR */}
       <header className="sticky top-0 z-20 border-b border-[#D4AF37]/20 bg-[#0A0E1A]/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D4AF37] text-lg font-bold text-[#0A0E1A]">
@@ -195,7 +190,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-        {/* Güven rozetleri */}
         <div className="border-t border-[#D4AF37]/10 bg-[#0A0E1A]">
           <div className="mx-auto flex max-w-3xl items-center justify-center gap-4 px-4 py-2 text-[11px] text-gray-400">
             <span>🔒 SSL Korumalı</span>
@@ -205,7 +199,6 @@ export default function Home() {
         </div>
       </header>
 
-      {/* CANLI İSTATİSTİK + KAYAN SON İŞLEMLER */}
       <section className="border-b border-[#D4AF37]/10 bg-[#131826]">
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-2 px-4 py-4 sm:grid-cols-4">
           <div className="rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-3 text-center">
@@ -236,7 +229,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SOHBET */}
       <main className="flex-1 overflow-y-auto px-4 py-4" style={{ minHeight: '45vh' }}>
         <div className="mx-auto flex max-w-3xl flex-col gap-3">
           {messages.map((m, i) => (
@@ -283,7 +275,6 @@ export default function Home() {
         </div>
       </main>
 
-      {/* HIZLI SORULAR + GİRİŞ */}
       <div className="sticky bottom-0 border-t border-[#D4AF37]/20 bg-[#0A0E1A]/95 backdrop-blur">
         <div className="mx-auto max-w-3xl px-4 pb-2 pt-3">
           <div className="mb-2 flex gap-2 overflow-x-auto pb-1">
@@ -322,7 +313,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* GÜVEN + NASIL ÇALIŞIR + GÜNLÜK DÖNGÜ */}
       <section className="border-t border-[#D4AF37]/10 bg-[#131826] px-4 py-10">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-5 text-center text-2xl font-bold text-white">Neden Güvenebilirsiniz?</h2>
@@ -364,7 +354,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer className="bg-[#0A0E1A] px-4 py-8 text-center text-xs text-gray-500">
         <div className="mx-auto max-w-3xl space-y-2">
           <div className="flex flex-wrap justify-center gap-4">
@@ -374,11 +363,10 @@ export default function Home() {
             <span>•</span>
             <span>KVKK Aydınlatma Metni</span>
           </div>
-          <div>© {new Date().getFullYear()} Cansu — Finans Danışmanı. Tüm hakları saklıdır.</div>
+          <div>© 2026 Cansu — Finans Danışmanı. Tüm hakları saklıdır.</div>
         </div>
       </footer>
 
-      {/* CANLI BİLDİRİM */}
       {toast && (
         <div className="fixed bottom-24 right-4 z-50 rounded-xl border border-[#D4AF37]/40 bg-[#131826] px-4 py-2 text-xs text-[#D4AF37] shadow-lg">
           {toast}
