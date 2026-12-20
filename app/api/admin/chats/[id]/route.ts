@@ -43,7 +43,7 @@ export async function POST(
 
   const { error } = await supabaseAdmin
     .from('messages')
-    .insert({ chat_id: id, rol: 'assistant', icerik: mesaj })
+    .insert({ chat_id: id, rol: 'admin', icerik: mesaj })
   if (error) return NextResponse.json({ hata: error.message }, { status: 500 })
 
   await supabaseAdmin
