@@ -39,10 +39,21 @@ const DONGU = [
 
 const ORNEK_RECENT: Recent[] = [
   { isim: 'A*** Y***', sehir: 'İstanbul', hesap: 4, tutar: '160.000 TL' },
-  { isim: 'M*** K***', sehir: 'Ankara', hesap: 4, tutar: '160.000 TL' },
-  { isim: 'S*** D***', sehir: 'İzmir', hesap: 5, tutar: '200.000 TL' },
-  { isim: 'H*** T***', sehir: 'Bursa', hesap: 4, tutar: '160.000 TL' },
-  { isim: 'E*** A***', sehir: 'Antalya', hesap: 4, tutar: '160.000 TL' },
+  { isim: 'M*** K***', sehir: 'Ankara', hesap: 5, tutar: '200.000 TL' },
+  { isim: 'S*** D***', sehir: 'İzmir', hesap: 6, tutar: '240.000 TL' },
+  { isim: 'H*** T***', sehir: 'Bursa', hesap: 7, tutar: '280.000 TL' },
+  { isim: 'E*** A***', sehir: 'Antalya', hesap: 8, tutar: '320.000 TL' },
+  { isim: 'K*** B***', sehir: 'Konya', hesap: 9, tutar: '360.000 TL' },
+  { isim: 'R*** C***', sehir: 'Adana', hesap: 10, tutar: '400.000 TL' },
+  { isim: 'T*** U***', sehir: 'Gaziantep', hesap: 12, tutar: '480.000 TL' },
+  { isim: 'B*** S***', sehir: 'Kayseri', hesap: 4, tutar: '160.000 TL' },
+  { isim: 'D*** N***', sehir: 'Samsun', hesap: 5, tutar: '200.000 TL' },
+  { isim: 'F*** G***', sehir: 'Trabzon', hesap: 6, tutar: '240.000 TL' },
+  { isim: 'N*** P***', sehir: 'Van', hesap: 7, tutar: '280.000 TL' },
+  { isim: 'O*** L***', sehir: 'Mersin', hesap: 8, tutar: '320.000 TL' },
+  { isim: 'P*** R***', sehir: 'Diyarbakır', hesap: 9, tutar: '360.000 TL' },
+  { isim: 'U*** E***', sehir: 'Erzurum', hesap: 10, tutar: '400.000 TL' },
+  { isim: 'Z*** K***', sehir: 'Malatya', hesap: 12, tutar: '480.000 TL' },
 ]
 
 function CountUp({ value }: { value: number }) {
