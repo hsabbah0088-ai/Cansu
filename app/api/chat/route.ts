@@ -10,6 +10,16 @@ export async function POST(req: NextRequest) {
     let chatId: string | undefined = body.chatId
     if (!mesaj) return NextResponse.json({ hata: 'bos mesaj' }, { status: 400 })
 
+    // chatId var ama DB'de yoksa sıfırla (silinmiş sohbet)
+    if (chatId) {
+      const { data: mevcut } = await supabaseAdmin
+        .from('chats')
+        .select('id')
+        .eq('id', chatId)
+        .single()
+      if (!mevcut) chatId = undefined
+    }
+
     if (!chatId) {
       const { data: chat, error } = await supabaseAdmin
         .from('chats')
