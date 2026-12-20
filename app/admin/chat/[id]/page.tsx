@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
+import ReactMarkdown from 'react-markdown'
 
 type Msg = { id: string; rol: string; icerik: string; created_at: string }
 
@@ -60,13 +61,24 @@ function ChatDetailInner() {
           {messages.map((m) => (
             <div key={m.id} className={`flex ${m.rol === 'user' ? 'justify-end' : 'justify-start'}`}>
               <div
-                className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
                   m.rol === 'user'
                     ? 'rounded-br-md bg-[#D4AF37] text-[#0A0E1A] font-medium'
+                    : m.rol === 'admin'
+                    ? 'rounded-bl-md bg-blue-900/60 border border-blue-700/50 text-blue-100'
                     : 'rounded-bl-md border border-[#D4AF37]/20 bg-[#131826] text-gray-100'
                 }`}
               >
-                {m.icerik}
+                <div className="mb-1 text-[10px] font-semibold text-[#D4AF37]">
+                  {m.rol === 'user' ? 'Müşteri' : m.rol === 'admin' ? 'Yetkili' : 'Cansu'}
+                </div>
+                {m.rol === 'user' ? (
+                  m.icerik
+                ) : (
+                  <div className="prose prose-invert prose-sm max-w-none">
+                    <ReactMarkdown>{m.icerik}</ReactMarkdown>
+                  </div>
+                )}
               </div>
             </div>
           ))}
