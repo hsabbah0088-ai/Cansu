@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { GREETING } from '@/lib/ai'
 
-type Msg = { rol: 'user' | 'assistant'; icerik: string }
+type Msg = { rol: 'user' | 'assistant' | 'admin'; icerik: string }
 type Stats = { total: number; today: number; approved: number; paid: number }
 type Recent = { isim: string; sehir: string; hesap: number; tutar: string }
 
@@ -74,6 +74,7 @@ export default function Home() {
   const [toast, setToast] = useState<string | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const loadedRef = useRef(false)
+  const lastCountRef = useRef(0)
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -131,12 +132,31 @@ export default function Home() {
         .then((r) => r.json())
         .then((d) => {
           if (Array.isArray(d.messages) && d.messages.length > 0) {
+            lastCountRef.current = d.messages.length
             setMessages(d.messages.map((m: any) => ({ rol: m.rol, icerik: m.icerik })))
           }
         })
         .catch(() => {})
     }
   }, [])
+
+  // Yeni mesajları 3 saniyede bir çek (admin mesajı da düşsün)
+  useEffect(() => {
+    if (!chatId) return
+    const poll = async () => {
+      try {
+        const res = await fetch(`/api/chat/history?chatId=${chatId}`, { cache: 'no-store' })
+        if (!res.ok) return
+        const d = await res.json()
+        if (Array.isArray(d.messages) && d.messages.length !== lastCountRef.current) {
+          lastCountRef.current = d.messages.length
+          setMessages(d.messages.map((m: any) => ({ rol: m.rol, icerik: m.icerik })))
+        }
+      } catch {}
+    }
+    const t = setInterval(poll, 3000)
+    return () => clearInterval(t)
+  }, [chatId])
 
   async function sendText(text: string) {
     const t = text.trim()
@@ -233,24 +253,26 @@ export default function Home() {
         <div className="mx-auto flex max-w-3xl flex-col gap-2">
           {messages.map((m, i) => (
             <div key={i} className={`flex ${m.rol === 'user' ? 'justify-end' : 'justify-start'}`}>
-              {m.rol === 'assistant' && (
+              {m.rol !== 'user' && (
                 <div className="mr-1.5 mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-xs font-bold text-[#0A0E1A]">
-                  C
+                  {m.rol === 'admin' ? 'Y' : 'C'}
                 </div>
               )}
               <div
                 className={`max-w-[85%] rounded-2xl px-3 py-2 text-[13px] leading-relaxed ${
                   m.rol === 'user'
                     ? 'rounded-br-md bg-[#D4AF37] text-[#0A0E1A] font-medium'
+                    : m.rol === 'admin'
+                    ? 'rounded-bl-md bg-blue-900/60 border border-blue-700/50 text-blue-100'
                     : 'rounded-bl-md border border-[#D4AF37]/20 bg-[#131826] text-gray-100'
                 }`}
               >
-                {m.rol === 'assistant' ? (
+                {m.rol === 'user' ? (
+                  m.icerik
+                ) : (
                   <div className="prose prose-invert prose-sm max-w-none text-[13px]">
                     <ReactMarkdown>{m.icerik}</ReactMarkdown>
                   </div>
-                ) : (
-                  m.icerik
                 )}
               </div>
             </div>
