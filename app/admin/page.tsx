@@ -13,7 +13,7 @@ const DURUM_LABEL: Record<string, string> = {
 const DURUM_RENK: Record<string, string> = {
   ai: 'bg-slate-700 text-slate-200',
   basvuru: 'bg-emerald-900/60 text-emerald-300 border border-emerald-700/50',
-  devir: 'bg-amber-900/60 text-amber-300 border border-amber-700/50',
+  devir: 'bg-red-900/60 text-red-300 border border-red-700/50',
   insan: 'bg-blue-900/60 text-blue-300 border border-blue-700/50',
 }
 
@@ -128,6 +128,8 @@ export default function AdminPage() {
     return true
   })
 
+  const devirSayisi = chats.filter((c) => c.durum === 'devir').length
+
   if (checking) {
     return (
       <div className="flex h-screen items-center justify-center bg-[#0A0E1A] text-gray-400">
@@ -186,6 +188,13 @@ export default function AdminPage() {
       </header>
 
       <div className="mx-auto max-w-5xl px-4 py-6">
+        {/* Devir uyarısı */}
+        {devirSayisi > 0 && (
+          <div className="mb-4 rounded-xl border border-red-500/40 bg-red-900/20 px-4 py-3 text-sm text-red-300">
+            ⚠️ {devirSayisi} sohbet devredildi — acil müdahale bekliyor.
+          </div>
+        )}
+
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-xl border border-[#D4AF37]/20 bg-[#131826] p-4 text-center">
             <div className="text-2xl font-bold text-[#D4AF37]">{stats.toplam}</div>
@@ -231,33 +240,41 @@ export default function AdminPage() {
                 Henüz sohbet yok.
               </div>
             )}
-            {chats.map((c) => (
-              <div
-                key={c.id}
-                onClick={() => router.push(`/admin/chat/${c.id}`)}
-                className="flex cursor-pointer items-center justify-between rounded-xl border border-[#D4AF37]/20 bg-[#131826] p-4 transition hover:border-[#D4AF37]/50"
-              >
-                <div>
-                  <div className="text-sm font-semibold text-white">
-                    Sohbet #{c.id.slice(0, 8)}
+            {chats.map((c) => {
+              const app = apps.find((a: any) => a.chat_id === c.id)
+              return (
+                <div
+                  key={c.id}
+                  onClick={() => router.push(`/admin/chat/${c.id}`)}
+                  className={`flex cursor-pointer items-center justify-between rounded-xl border p-4 transition ${
+                    c.durum === 'devir'
+                      ? 'border-red-500/50 bg-red-900/10 hover:border-red-500'
+                      : 'border-[#D4AF37]/20 bg-[#131826] hover:border-[#D4AF37]/50'
+                  }`}
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-white">
+                      {app?.ad_soyad ?? `Sohbet #${c.id.slice(0, 8)}`}
+                    </div>
+                    <div className="mt-1 text-xs text-gray-400">
+                      {app?.telefon ? `📞 ${app.telefon} — ` : ''}
+                      {new Date(c.updated_at ?? c.created_at).toLocaleString('tr-TR')}
+                    </div>
                   </div>
-                  <div className="mt-1 text-xs text-gray-400">
-                    {new Date(c.updated_at ?? c.created_at).toLocaleString('tr-TR')}
+                  <div className="flex items-center gap-2">
+                    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${DURUM_RENK[c.durum] ?? 'bg-slate-700 text-slate-200'}`}>
+                      {DURUM_LABEL[c.durum] ?? c.durum}
+                    </span>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); deleteChat(c.id) }}
+                      className="rounded-lg border border-red-500/40 px-2 py-1 text-xs text-red-400 hover:bg-red-500/10"
+                    >
+                      Sil
+                    </button>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${DURUM_RENK[c.durum] ?? 'bg-slate-700 text-slate-200'}`}>
-                    {DURUM_LABEL[c.durum] ?? c.durum}
-                  </span>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); deleteChat(c.id) }}
-                    className="rounded-lg border border-red-500/40 px-2 py-1 text-xs text-red-400 hover:bg-red-500/10"
-                  >
-                    Sil
-                  </button>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         )}
 
