@@ -176,22 +176,22 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0A0E1A] text-gray-100">
-      <header className="sticky top-0 z-20 border-b border-[#D4AF37]/20 bg-[#0A0E1A]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D4AF37] text-lg font-bold text-[#0A0E1A]">
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#0A0E1A] text-gray-100">
+      <header className="shrink-0 border-b border-[#D4AF37]/20 bg-[#0A0E1A]">
+        <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D4AF37] text-sm font-bold text-[#0A0E1A]">
             C
           </div>
           <div>
-            <div className="text-base font-bold text-white">Cansu</div>
-            <div className="flex items-center gap-1 text-xs text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <div className="text-sm font-bold text-white">Cansu</div>
+            <div className="flex items-center gap-1 text-[10px] text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Çevrimiçi — Finans Danışmanı
             </div>
           </div>
         </div>
-        <div className="border-t border-[#D4AF37]/10 bg-[#0A0E1A]">
-          <div className="mx-auto flex max-w-3xl items-center justify-center gap-4 px-4 py-2 text-[11px] text-gray-400">
+        <div className="border-t border-[#D4AF37]/10">
+          <div className="mx-auto flex max-w-3xl items-center justify-center gap-3 px-3 py-1 text-[10px] text-gray-400">
             <span>🔒 SSL Korumalı</span>
             <span>✅ Yasal Danışmanlık</span>
             <span>📞 7/24 Destek</span>
@@ -199,27 +199,27 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="border-b border-[#D4AF37]/10 bg-[#131826]">
-        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-2 px-4 py-4 sm:grid-cols-4">
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-3 text-center">
-            <div className="text-xl font-bold text-[#D4AF37]"><CountUp value={stats.total} /></div>
-            <div className="mt-1 text-[11px] text-gray-400">Toplam Başvuru</div>
+      <section className="shrink-0 border-b border-[#D4AF37]/10 bg-[#131826]">
+        <div className="mx-auto grid max-w-3xl grid-cols-4 gap-1 px-2 py-2">
+          <div className="rounded-lg border border-[#D4AF37]/20 bg-[#0A0E1A] p-1.5 text-center">
+            <div className="text-sm font-bold text-[#D4AF37]"><CountUp value={stats.total} /></div>
+            <div className="text-[9px] text-gray-400">Toplam</div>
           </div>
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-3 text-center">
-            <div className="text-xl font-bold text-[#D4AF37]"><CountUp value={stats.today} /></div>
-            <div className="mt-1 text-[11px] text-gray-400">Bugünkü Başvuru</div>
+          <div className="rounded-lg border border-[#D4AF37]/20 bg-[#0A0E1A] p-1.5 text-center">
+            <div className="text-sm font-bold text-[#D4AF37]"><CountUp value={stats.today} /></div>
+            <div className="text-[9px] text-gray-400">Bugün</div>
           </div>
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-3 text-center">
-            <div className="text-xl font-bold text-[#D4AF37]"><CountUp value={stats.approved} /></div>
-            <div className="mt-1 text-[11px] text-gray-400">Onaylanan</div>
+          <div className="rounded-lg border border-[#D4AF37]/20 bg-[#0A0E1A] p-1.5 text-center">
+            <div className="text-sm font-bold text-[#D4AF37]"><CountUp value={stats.approved} /></div>
+            <div className="text-[9px] text-gray-400">Onaylı</div>
           </div>
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-3 text-center">
-            <div className="text-xl font-bold text-[#D4AF37]"><CountUp value={stats.paid} /></div>
-            <div className="mt-1 text-[11px] text-gray-400">Ödenen (TL)</div>
+          <div className="rounded-lg border border-[#D4AF37]/20 bg-[#0A0E1A] p-1.5 text-center">
+            <div className="text-sm font-bold text-[#D4AF37]"><CountUp value={stats.paid} /></div>
+            <div className="text-[9px] text-gray-400">Ödenen</div>
           </div>
         </div>
-        <div className="overflow-hidden border-t border-[#D4AF37]/10 py-2">
-          <div className="flex gap-6 whitespace-nowrap text-xs text-gray-400" style={{ animation: 'marquee 30s linear infinite' }}>
+        <div className="overflow-hidden border-t border-[#D4AF37]/10 py-1">
+          <div className="flex gap-4 whitespace-nowrap text-[10px] text-gray-400" style={{ animation: 'marquee 30s linear infinite' }}>
             {[...recent, ...recent].map((r, i) => (
               <span key={i} className="inline-flex items-center gap-1">
                 <span className="text-[#D4AF37]">●</span> {r.isim} — {r.sehir} — {r.hesap} hesap — {r.tutar}
@@ -229,24 +229,24 @@ export default function Home() {
         </div>
       </section>
 
-      <main className="flex-1 overflow-y-auto px-4 py-4" style={{ minHeight: '45vh' }}>
-        <div className="mx-auto flex max-w-3xl flex-col gap-3">
+      <main className="flex-1 overflow-y-auto px-3 py-3">
+        <div className="mx-auto flex max-w-3xl flex-col gap-2">
           {messages.map((m, i) => (
             <div key={i} className={`flex ${m.rol === 'user' ? 'justify-end' : 'justify-start'}`}>
               {m.rol === 'assistant' && (
-                <div className="mr-2 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-sm font-bold text-[#0A0E1A]">
+                <div className="mr-1.5 mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-xs font-bold text-[#0A0E1A]">
                   C
                 </div>
               )}
               <div
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed shadow-sm ${
+                className={`max-w-[85%] rounded-2xl px-3 py-2 text-[13px] leading-relaxed ${
                   m.rol === 'user'
                     ? 'rounded-br-md bg-[#D4AF37] text-[#0A0E1A] font-medium'
                     : 'rounded-bl-md border border-[#D4AF37]/20 bg-[#131826] text-gray-100'
                 }`}
               >
                 {m.rol === 'assistant' ? (
-                  <div className="prose prose-invert prose-sm max-w-none">
+                  <div className="prose prose-invert prose-sm max-w-none text-[13px]">
                     <ReactMarkdown>{m.icerik}</ReactMarkdown>
                   </div>
                 ) : (
@@ -258,16 +258,16 @@ export default function Home() {
 
           {loading && (
             <div className="flex justify-start">
-              <div className="mr-2 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-sm font-bold text-[#0A0E1A]">
+              <div className="mr-1.5 mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-xs font-bold text-[#0A0E1A]">
                 C
               </div>
-              <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-[#D4AF37]/20 bg-[#131826] px-4 py-3">
+              <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-[#D4AF37]/20 bg-[#131826] px-3 py-2">
                 <span className="flex gap-1">
-                  <span className="h-2 w-2 animate-bounce rounded-full bg-[#D4AF37] [animation-delay:-0.3s]" />
-                  <span className="h-2 w-2 animate-bounce rounded-full bg-[#D4AF37] [animation-delay:-0.15s]" />
-                  <span className="h-2 w-2 animate-bounce rounded-full bg-[#D4AF37]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#D4AF37] [animation-delay:-0.3s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#D4AF37] [animation-delay:-0.15s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#D4AF37]" />
                 </span>
-                <span className="text-xs text-gray-400">Cansu yazıyor...</span>
+                <span className="text-[10px] text-gray-400">Cansu yazıyor...</span>
               </div>
             </div>
           )}
@@ -275,15 +275,15 @@ export default function Home() {
         </div>
       </main>
 
-      <div className="sticky bottom-0 border-t border-[#D4AF37]/20 bg-[#0A0E1A]/95 backdrop-blur">
-        <div className="mx-auto max-w-3xl px-4 pb-2 pt-3">
-          <div className="mb-2 flex gap-2 overflow-x-auto pb-1">
+      <div className="shrink-0 border-t border-[#D4AF37]/20 bg-[#0A0E1A] px-3 py-2">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-1.5 flex gap-1.5 overflow-x-auto pb-0.5">
             {HIZLI_SORULAR.map((s) => (
               <button
                 key={s}
                 onClick={() => sendText(s)}
                 disabled={loading}
-                className="shrink-0 rounded-full border border-[#D4AF37]/40 bg-[#131826] px-3 py-1.5 text-xs font-medium text-[#D4AF37] transition hover:bg-[#D4AF37]/10 disabled:opacity-40"
+                className="shrink-0 rounded-full border border-[#D4AF37]/40 bg-[#131826] px-2.5 py-1 text-[10px] font-medium text-[#D4AF37] disabled:opacity-40"
               >
                 {s}
               </button>
@@ -300,12 +300,12 @@ export default function Home() {
                 }
               }}
               placeholder="Mesajınızı yazın..."
-              className="flex-1 rounded-full border border-[#D4AF37]/30 bg-[#131826] px-4 py-3 text-[15px] text-gray-100 outline-none placeholder:text-gray-500 focus:border-[#D4AF37]"
+              className="flex-1 rounded-full border border-[#D4AF37]/30 bg-[#131826] px-3 py-2 text-[13px] text-gray-100 outline-none placeholder:text-gray-500 focus:border-[#D4AF37]"
             />
             <button
               onClick={send}
               disabled={loading || !input.trim()}
-              className="min-h-[48px] rounded-full bg-[#D4AF37] px-6 text-sm font-bold text-[#0A0E1A] shadow-[0_0_20px_rgba(212,175,55,0.35)] transition hover:brightness-110 disabled:opacity-40"
+              className="min-h-[40px] rounded-full bg-[#D4AF37] px-4 text-xs font-bold text-[#0A0E1A] shadow-[0_0_12px_rgba(212,175,55,0.3)] disabled:opacity-40"
             >
               Gönder
             </button>
@@ -313,62 +313,70 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="border-t border-[#D4AF37]/10 bg-[#131826] px-4 py-10">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-5 text-center text-2xl font-bold text-white">Neden Güvenebilirsiniz?</h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <section className="hidden flex-col overflow-y-auto border-t border-[#D4AF37]/10 bg-[#131826] px-3 py-4 md:flex">
+        <div className="mx-auto w-full max-w-3xl">
+          <h2 className="mb-3 text-center text-lg font-bold text-white">Neden Güvenebilirsiniz?</h2>
+          <div className="grid grid-cols-2 gap-2">
             {GUVEN_KARTLARI.map((g) => (
-              <div key={g.baslik} className="rounded-2xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-4 transition hover:border-[#D4AF37]/50">
-                <div className="text-base font-bold text-[#D4AF37]">{g.baslik}</div>
-                <div className="mt-1 text-sm text-gray-400">{g.aciklama}</div>
+              <div key={g.baslik} className="rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-3">
+                <div className="text-xs font-bold text-[#D4AF37]">{g.baslik}</div>
+                <div className="mt-0.5 text-[10px] text-gray-400">{g.aciklama}</div>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <h2 className="mb-5 mt-12 text-center text-2xl font-bold text-white">Günlük İşlem Döngüsü</h2>
-          <div className="space-y-3">
+      <section className="hidden border-t border-[#D4AF37]/10 bg-[#131826] px-3 py-4 md:block">
+        <div className="mx-auto w-full max-w-3xl">
+          <h2 className="mb-3 text-center text-lg font-bold text-white">Günlük İşlem Döngüsü</h2>
+          <div className="space-y-2">
             {DONGU.map((d, i) => (
-              <div key={i} className="flex gap-4 rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-4">
-                <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-[#D4AF37] text-sm font-bold text-[#0A0E1A]">
+              <div key={i} className="flex gap-2 rounded-lg border border-[#D4AF37]/20 bg-[#0A0E1A] p-2.5">
+                <div className="flex h-8 w-12 shrink-0 items-center justify-center rounded bg-[#D4AF37] text-[10px] font-bold text-[#0A0E1A]">
                   {d.saat}
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-white">{d.baslik}</div>
-                  <div className="mt-0.5 text-xs text-gray-400">{d.aciklama}</div>
+                  <div className="text-[11px] font-bold text-white">{d.baslik}</div>
+                  <div className="text-[10px] text-gray-400">{d.aciklama}</div>
                 </div>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <h2 className="mb-5 mt-12 text-center text-2xl font-bold text-white">Nasıl Çalışır?</h2>
-          <ol className="space-y-2">
+      <section className="hidden border-t border-[#D4AF37]/10 bg-[#131826] px-3 py-4 md:block">
+        <div className="mx-auto w-full max-w-3xl">
+          <h2 className="mb-3 text-center text-lg font-bold text-white">Nasıl Çalışır?</h2>
+          <ol className="space-y-1.5">
             {ADIMLAR.map((s, i) => (
-              <li key={i} className="flex items-center gap-3 rounded-xl border border-[#D4AF37]/20 bg-[#0A0E1A] p-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-sm font-bold text-[#0A0E1A]">
+              <li key={i} className="flex items-center gap-2 rounded-lg border border-[#D4AF37]/20 bg-[#0A0E1A] p-2.5">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-[#0A0E1A]">
                   {i + 1}
                 </span>
-                <span className="text-sm text-gray-200">{s}</span>
+                <span className="text-[11px] text-gray-200">{s}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <footer className="bg-[#0A0E1A] px-4 py-8 text-center text-xs text-gray-500">
-        <div className="mx-auto max-w-3xl space-y-2">
-          <div className="flex flex-wrap justify-center gap-4">
+      <footer className="shrink-0 bg-[#0A0E1A] px-3 py-3 text-center text-[10px] text-gray-500">
+        <div className="mx-auto max-w-3xl space-y-1">
+          <div className="flex flex-wrap justify-center gap-2">
             <span>İstanbul Beylikdüzü Ofis</span>
             <span>•</span>
             <span>Gizlilik Politikası</span>
             <span>•</span>
             <span>KVKK Aydınlatma Metni</span>
           </div>
-          <div>© 2026 Cansu — Finans Danışmanı. Tüm hakları saklıdır.</div>
+          <div>© 2026 Cansu — Finans Danışmanı.</div>
         </div>
       </footer>
 
       {toast && (
-        <div className="fixed bottom-24 right-4 z-50 rounded-xl border border-[#D4AF37]/40 bg-[#131826] px-4 py-2 text-xs text-[#D4AF37] shadow-lg">
+        <div className="fixed bottom-20 right-3 z-50 rounded-lg border border-[#D4AF37]/40 bg-[#131826] px-3 py-1.5 text-[10px] text-[#D4AF37] shadow-lg">
           {toast}
         </div>
       )}
