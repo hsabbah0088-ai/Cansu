@@ -103,6 +103,13 @@ export default function AdminPage() {
     loadApps()
   }
 
+  async function deleteChat(id: string) {
+    if (!confirm('Bu sohbeti silmek istediğinize emin misiniz?')) return
+    const res = await fetch(`/api/admin/chats/${id}`, { method: 'DELETE' })
+    if (res.ok) loadChats()
+    else alert('Silinemedi.')
+  }
+
   const stats = {
     toplam: apps.length,
     bekleyen: apps.filter((a) => a.durum === 'bekliyor').length,
@@ -234,9 +241,17 @@ export default function AdminPage() {
                     {new Date(c.updated_at ?? c.created_at).toLocaleString('tr-TR')}
                   </div>
                 </div>
-                <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${DURUM_RENK[c.durum] ?? 'bg-slate-700 text-slate-200'}`}>
-                  {DURUM_LABEL[c.durum] ?? c.durum}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${DURUM_RENK[c.durum] ?? 'bg-slate-700 text-slate-200'}`}>
+                    {DURUM_LABEL[c.durum] ?? c.durum}
+                  </span>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); deleteChat(c.id) }}
+                    className="rounded-lg border border-red-500/40 px-2 py-1 text-xs text-red-400 hover:bg-red-500/10"
+                  >
+                    Sil
+                  </button>
+                </div>
               </div>
             ))}
           </div>
