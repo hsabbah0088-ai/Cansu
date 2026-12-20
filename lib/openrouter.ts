@@ -18,7 +18,7 @@ export async function askAI(history: ChatMsg[]): Promise<string> {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model: 'google/gemini-2.0-flash-001',
+      model: 'anthropic/claude-sonnet-4.5',
       messages,
       temperature: 0.7,
     }),
