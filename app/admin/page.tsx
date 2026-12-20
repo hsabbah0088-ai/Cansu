@@ -106,8 +106,12 @@ export default function AdminPage() {
   async function deleteChat(id: string) {
     if (!confirm('Bu sohbeti silmek istediğinize emin misiniz?')) return
     const res = await fetch(`/api/admin/chats/${id}`, { method: 'DELETE' })
-    if (res.ok) loadChats()
-    else alert('Silinemedi.')
+    if (res.ok) {
+      localStorage.removeItem('cansu_chat_id')
+      loadChats()
+    } else {
+      alert('Silinemedi.')
+    }
   }
 
   const stats = {
