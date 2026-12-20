@@ -53,3 +53,14 @@ export async function POST(
 
   return NextResponse.json({ ok: true })
 }
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  if (!adminMi(req)) return NextResponse.json({ hata: 'yetkisiz' }, { status: 401 })
+  const { id } = await params
+  const { error } = await supabaseAdmin.from('chats').delete().eq('id', id)
+  if (error) return NextResponse.json({ hata: error.message }, { status: 500 })
+  return NextResponse.json({ ok: true })
+}
